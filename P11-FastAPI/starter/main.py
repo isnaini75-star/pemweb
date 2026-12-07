@@ -19,6 +19,16 @@ DATA: list[dict] = [
     {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
 ]
 
+class MatkulIn(BaseModel):
+    kode: str = Field(min_length=3, max_length=20)
+    nama: str = Field(min_length=3, max_length=100)
+    sks: int = Field(ge=1, le=6)
+
+class MatkulOut(BaseModel):
+    kode: str
+    nama: str
+    sks: int
+
 @app.get("/")
 def beranda():
     return {"pesan": "API KRS berjalan"}
@@ -47,5 +57,19 @@ def halo(nama: str):
     return {"pesan": f"Halo, {nama}!"}
 
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
+@app.post("/matkul", response_model=MatkulOut, status_code=201)
+def tambah_matkul(matkul: MatkulIn):
+    for data in DATA:
+        if data["kode"] == matkul.kode:
+            raise HTTPException(
+                status_code=409,
+                detail="Kode mata kuliah sudah tersedia"
+            )
+
+    data_baru = matkul.model_dump()
+    DATA.append(data_baru)
+
+    return data_baru
+    
 # TODO 4: PUT /matkul/{kode} dan DELETE /matkul/{kode} (204)
 # TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
