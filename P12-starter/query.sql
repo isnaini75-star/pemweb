@@ -23,3 +23,25 @@ SELECT * FROM mahasiswa;
 
 -- 8. Memeriksa seluruh data KRS
 SELECT * FROM krs;
+
+
+-- P12 BAGIAN 1 NOMOR 2
+-- Menambahkan data mahasiswa
+INSERT INTO mahasiswa (nim, nama)
+VALUES ('124140075', 'Isnaini Febriana')
+RETURNING id;
+
+-- Mengambil tiga mata kuliah untuk semester 3
+INSERT INTO krs (mahasiswa_id, matkul_id, semester)
+VALUES
+(4, 1, 3),
+(4, 2, 3),
+(4, 3, 3);
+
+-- Memeriksa mata kuliah yang diambil mahasiswa
+SELECT m.nim, m.nama, mk.kode,
+       mk.nama AS mata_kuliah, k.semester
+FROM krs k
+JOIN mahasiswa m ON k.mahasiswa_id = m.id
+JOIN matkul mk ON k.matkul_id = mk.id
+WHERE m.nim = '124140075';
