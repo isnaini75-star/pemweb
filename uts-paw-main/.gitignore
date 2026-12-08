@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+
+# keluaran grader saat dijalankan lokal
+hasil/
+rekap/
+app/src/__rubrik__/
+grader/daftar-kelas.json
+
+# Backend Python
+backend/.venv/
+backend/.env
+backend/__pycache__/
+__pycache__/
+*.py[cod]
