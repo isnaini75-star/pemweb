@@ -10,6 +10,16 @@ export default function Beranda() {
   // TODO 1.2: menyiapkan data mata kuliah
   const [matkul, setMatkul] = useState([]);
 
+  // Form tambah mata kuliah
+const [form, setForm] = useState({
+  kode: "",
+  nama: "",
+  sks: "",
+});
+
+const [pesanError, setPesanError] = useState({});
+const [errorUmum, setErrorUmum] = useState("");
+
   // TODO 2: tombol Ambil mata kuliah, total SKS di atas, batas 20 + B SKS
   const [diambil, setDiambil] = useState([]);
 
@@ -55,9 +65,112 @@ export default function Beranda() {
       });
   }, []);
 
+  // Fungsi tambah mata kuliah
+async function tambahMatkul(e) {
+  e.preventDefault();
+
+  setPesanError({});
+  setErrorUmum("");
+
+  const dataKirim = {
+    kode: form.kode,
+    nama: form.nama,
+    sks: Number(form.sks),
+  };
+
+  try {
+    const response = await fetch("http://127.0.0.1:8000/matkul", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(dataKirim),
+    });
+
+    const hasil = await response.json();
+
+    if (response.status === 422) {
+      const errors = {};
+
+      hasil.detail.forEach((item) => {
+        const field = item.loc[item.loc.length - 1];
+        errors[field] = item.msg;
+      });
+
+      setPesanError(errors);
+      return;
+    }
+
+    if (!response.ok) {
+      setErrorUmum(hasil.detail || "Gagal menambahkan mata kuliah");
+      return;
+    }
+
+    setMatkul([...matkul, hasil]);
+
+    setForm({
+      kode: "",
+      nama: "",
+      sks: "",
+    });
+  } catch (err) {
+    setErrorUmum("Tidak dapat terhubung ke server FastAPI");
+  }
+}
+
   return (
     <main>
       <h1>Mata Kuliah</h1>
+
+      <h2>Tambah Mata Kuliah</h2>
+
+  <form onSubmit={tambahMatkul}>
+    <div>
+      <label>Kode Mata Kuliah</label>
+      <input
+        type="text"
+        value={form.kode}
+        onChange={(e) =>
+          setForm({ ...form, kode: e.target.value })
+        }
+      />
+      {pesanError.kode && (
+        <p role="alert">{pesanError.kode}</p>
+      )}
+    </div>
+
+    <div>
+      <label>Nama Mata Kuliah</label>
+      <input
+        type="text"
+        value={form.nama}
+        onChange={(e) =>
+          setForm({ ...form, nama: e.target.value })
+        }
+      />
+      {pesanError.nama && (
+        <p role="alert">{pesanError.nama}</p>
+      )}
+    </div>
+
+    <div>
+      <label>SKS</label>
+      <input
+        type="number"
+        value={form.sks}
+        onChange={(e) =>
+          setForm({ ...form, sks: e.target.value })
+        }
+      />
+      {pesanError.sks && (
+        <p role="alert">{pesanError.sks}</p>
+      )}
+    </div>
+
+    {errorUmum && <p role="alert">{errorUmum}</p>}
+
+    <button type="submit">Tambah Mata Kuliah</button>
+</form>
 
       <h3>
         Total SKS: {totalSKS} / {BATAS_SKS}
