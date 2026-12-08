@@ -4,6 +4,8 @@ from pydantic import BaseModel, Field
 
 app = FastAPI(title="API KRS")
 
+# TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
@@ -17,6 +19,12 @@ DATA: list[dict] = [
     {"kode": "IF25-22017", "nama": "Pengembangan Aplikasi Mobile", "sks": 3},
     {"kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
     {"kode": "IF25-21099", "nama": "Kerja Praktik", "sks": 2},
+    {"kode": "IF25-22020", "nama": "Pemrograman Lanjut", "sks": 4},
+    {"kode": "IF25-22021", "nama": "Kecerdasan Buatan", "sks": 4},
+    {"kode": "IF25-22022", "nama": "Data Mining", "sks": 4},
+    {"kode": "IF25-22023", "nama": "Dasar Rekayasa Perangkat Lunak", "sks": 4},
+    {"kode": "IF25-22024", "nama": "Algoritma dan struktur data", "sks": 4},
+    {"kode": "IF25-22025", "nama": "Matematika Diskrit", "sks": 4},
 ]
 
 class MatkulIn(BaseModel):
@@ -99,5 +107,3 @@ def hapus_matkul(kode: str):
         status_code=404,
         detail="Mata kuliah tidak ditemukan"
     )
-    
-# TODO tingkat 3: CORSMiddleware untuk http://localhost:3000
