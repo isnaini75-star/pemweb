@@ -55,7 +55,7 @@ export default function Ringkas() {
         setGalat("AI gagal menghasilkan ringkasan yang valid. Silakan coba lagi.");
         setPesan("");
       } else {
-        setGalat(error.message || "Tidak dapat terhubung ke server API.");
+        setGalat("Tidak dapat terhubung ke server API. Pastikan server FastAPI sedang berjalan.");
         setPesan("");
       }
     } finally {
